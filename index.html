@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoRells — seus reels feitos pelo Claude</title>
+<meta name="description" content="Instale a skill AutoRells no Claude e receba reels prontos: roteiro, narração, cenas 3D, legenda e efeitos. Ou mande seu vídeo cru e receba editado.">
+<meta property="og:title" content="AutoRells — seus reels feitos pelo Claude">
+<meta property="og:description" content="Mande o assunto ou o vídeo cru. O Claude entrega o reel pronto pra postar.">
+<meta property="og:image" content="assets/capa-007.webp">
+<meta name="theme-color" content="#070a14">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070a14;--bg2:#0c1122;--card:#10162b;--line:rgba(255,255,255,.08);--tx:#eef1fa;--tx2:#9aa6c6;--lime:#c6ff3d;--lime2:#a5e81c;--navy:#0b1020;--claro:#f6f7fb;--tx-c:#0d1222;--tx2-c:#5b6478;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--tx);font:400 16px/1.55 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+svg:not([viewBox]):not([width]){width:18px;height:18px}
+.hero-lista svg,.palco li svg,.recebe li svg,.compat .lin svg{height:18px}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin:0 auto}
+section{position:relative}
+.escura{background:var(--bg)}
+.clara{background:var(--claro);color:var(--tx-c)}
+.clara .sub,.clara p.p{color:var(--tx2-c)}
+h1,h2{font-weight:600;letter-spacing:-.035em;line-height:1.02}
+h1{font-size:clamp(36px,4.6vw,58px)}
+h2{font-size:clamp(34px,4.8vw,58px)}
+h1 strong,h2 strong{font-weight:700}
+/* palavra em destaque: itálico serifado dentro de uma "caixa de seleção" com alças */
+.sel{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;letter-spacing:-.01em;position:relative;display:inline-block;padding:0 .12em;margin:0 .04em;border:1.5px solid var(--lime);background:rgba(198,255,61,.08);line-height:1.04}
+.sel::before,.sel::after,.sel i::before,.sel i::after{content:"";position:absolute;width:7px;height:7px;background:#fff;border:1.5px solid var(--lime)}
+.sel::before{left:-4px;top:-4px}.sel::after{right:-4px;bottom:-4px}.sel i::before{right:-4px;top:-4px}.sel i::after{left:-4px;bottom:-4px}
+.clara .sel{border-color:#6a8f00;background:rgba(198,255,61,.28)}.clara .sel::before,.clara .sel::after,.clara .sel i::before,.clara .sel i::after{border-color:#6a8f00}
+.sub{color:var(--tx2);font-size:17px;max-width:560px}
+.selo{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:99px;border:1px solid rgba(198,255,61,.35);background:rgba(198,255,61,.07);font:600 11.5px/1 "Inter Tight";letter-spacing:.14em;text-transform:uppercase;color:#e8ffc0;box-shadow:0 0 24px rgba(198,255,61,.12)}
+.selo b{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+.clara .selo{color:#38500a;background:#eaffc4;border-color:#c5e98a;box-shadow:none}
+.rot{font:600 11.5px/1 "Inter Tight";letter-spacing:.18em;text-transform:uppercase;color:var(--tx2)}
+.clara .rot{color:#6b7385}
+/* botão principal */
+.cta{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 34px;border-radius:99px;text-decoration:none;font:700 15px/1 "Inter Tight";letter-spacing:.06em;text-transform:uppercase;color:#0b1400;
+ background:linear-gradient(180deg,#e2ff8f 0%,#c6ff3d 45%,#9bd81a 100%);box-shadow:0 0 0 1px rgba(255,255,255,.35) inset,0 -3px 0 rgba(0,0,0,.18) inset,0 10px 30px rgba(198,255,61,.35),0 0 60px rgba(198,255,61,.25);transition:transform .2s,box-shadow .2s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,255,255,.4) inset,0 -3px 0 rgba(0,0,0,.18) inset,0 16px 40px rgba(198,255,61,.45),0 0 80px rgba(198,255,61,.35)}
+.cta svg{width:18px;height:18px}
+.seta{display:grid;place-items:center;padding:34px 0;color:var(--tx2)}
+.seta svg{width:20px;animation:quica 2s infinite}
+@keyframes quica{50%{transform:translateY(6px)}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.on{opacity:1;transform:none}
+
+/* ---------- HERO ---------- */
+.hero{padding:70px 0 10px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:900px;background:radial-gradient(60% 50% at 75% 30%,rgba(111,134,255,.18),transparent 70%),radial-gradient(40% 40% at 20% 20%,rgba(198,255,61,.08),transparent 70%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center;position:relative}
+.hero h1{margin:22px 0 20px}
+.hero .sub{font-size:18px}
+.hero-lista{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:26px;color:var(--tx2);font-size:14.5px}
+.hero-lista span{display:inline-flex;align-items:center;gap:7px}.hero-lista svg{width:16px;color:var(--lime)}
+.vsl-col{display:flex;flex-direction:column;align-items:center;gap:22px}
+.vsl-moldura{width:min(400px,100%);border-radius:26px;padding:8px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03));box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);position:relative}
+.vsl-moldura::after{content:"";position:absolute;inset:-40px;z-index:-1;background:radial-gradient(closest-side,rgba(198,255,61,.16),transparent);filter:blur(10px)}
+.vsl-moldura>div{border-radius:20px;overflow:hidden;background:#000;aspect-ratio:9/16}
+.vsl-col .cta{width:min(400px,100%)}
+.vsl-col small{color:var(--tx2);font-size:13px;display:flex;align-items:center;gap:8px}
+
+/* ---------- CHAT (como funciona) ---------- */
+.conversa{padding:30px 0 20px}
+.conversa .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:70px;align-items:center}
+.app{border-radius:24px;background:#151821;border:1px solid rgba(255,255,255,.08);box-shadow:0 40px 90px rgba(0,0,0,.55);overflow:hidden;font-size:14px;max-width:470px;width:100%;justify-self:center}
+.app-topo{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.06)}
+.app-topo .lg{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:rgba(217,119,87,.15)}
+.app-topo .lg svg{width:16px}
+.app-topo b{font-weight:600;font-size:14px}.app-topo small{display:block;color:#8c90a0;font-size:12px;line-height:1.2}
+.app-topo .ctl{margin-left:auto;display:flex;gap:6px}.app-topo .ctl i{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.1);display:grid;place-items:center;color:#9aa;font-style:normal;font-size:11px}
+.msgs{height:430px;padding:16px;display:flex;flex-direction:column;gap:12px;overflow:hidden;justify-content:flex-end}
+.m{opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s;max-width:88%}
+.m.on{opacity:1;transform:none}
+.m.eu{align-self:flex-end;background:#262a36;border-radius:16px 16px 4px 16px;padding:10px 14px}
+.m.ia{align-self:flex-start;font-family:"Instrument Serif",Georgia,serif;font-size:17px;line-height:1.35;color:#e9e6df}
+.m.ia .ok{color:#e9a07f}
+.arq{display:flex;align-items:center;gap:10px;background:#1d212c;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:8px 12px 8px 8px}
+.arq .ic{width:36px;height:40px;border-radius:7px;background:#2b3040;display:grid;place-items:center;font:700 9px "JetBrains Mono";color:var(--lime)}
+.arq b{font-weight:600;font-size:13px;display:block}.arq small{color:#8c90a0;font-size:11.5px}
+.prog{height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px;width:220px}.prog i{display:block;height:100%;width:0;background:var(--lime);transition:width 1.6s linear}
+.m.ia.on .prog i{width:100%}
+.vid{width:150px;border-radius:12px;overflow:hidden;position:relative;margin-top:8px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.vid video{width:150px;aspect-ratio:9/16;object-fit:cover}
+.vid span{position:absolute;left:8px;bottom:8px;background:#e07a56;color:#fff;font:600 11px "Inter Tight";padding:3px 7px;border-radius:6px}
+.app-pe{padding:12px 16px 16px}
+.passo{font-size:12px;color:#8c90a0;margin-bottom:8px}.passo b{color:#e7e9ef;font-weight:600}
+.caixa{display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:11px 12px 11px 14px;color:#7d8293;background:#1b1e27}
+.caixa span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.caixa i{width:30px;height:30px;border-radius:9px;background:#c96a47;display:grid;place-items:center;color:#fff;font-style:normal}
+.passos{list-style:none;margin-top:34px;display:grid;gap:10px}
+.passos li{display:flex;gap:14px;padding:14px 16px;border-radius:16px;border:1px solid transparent;transition:all .4s}
+.passos li .n{width:28px;height:28px;flex:none;border-radius:8px;display:grid;place-items:center;background:rgba(255,255,255,.06);font:600 13px "Inter Tight";color:var(--tx2);transition:all .4s}
+.passos li b{display:block;font-weight:600;font-size:16px}.passos li small{color:var(--tx2);font-size:14px}
+.passos li.on{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}
+.passos li.on .n{background:var(--lime);color:#0b1400}
+
+/* ---------- PAINEL de edição ---------- */
+.pratica{padding:30px 0 80px;text-align:center}
+.pratica .sub{margin:14px auto 40px}
+.painel{border-radius:26px;background:#10131d;border:1px solid rgba(255,255,255,.08);box-shadow:0 50px 120px rgba(0,0,0,.6);text-align:left;overflow:hidden}
+.painel-topo{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.06)}
+.painel-topo .lgo{width:30px;height:30px;border-radius:8px;background:var(--lime);display:grid;place-items:center;color:#0b1400}
+.painel-topo b{font:700 13px "Inter Tight";letter-spacing:.12em}
+.painel-topo .pill{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12.5px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.painel-corpo{display:grid;grid-template-columns:220px 1fr;gap:20px;padding:20px}
+.prev{border-radius:16px;overflow:hidden;background:#000;aspect-ratio:9/16;position:relative}
+.prev video{width:100%;height:100%;object-fit:cover}
+.prev .lg{position:absolute;left:0;right:0;bottom:22%;text-align:center;font:700 17px "Inter Tight";text-shadow:0 2px 8px #000}
+.prev .lg mark{background:var(--lime);color:#0b1400;padding:0 4px;border-radius:4px;font-family:"JetBrains Mono";font-size:15px}
+.ped{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);font-size:14.5px}
+.ped .tag{font:700 11px "Inter Tight";letter-spacing:.1em;padding:5px 8px;border-radius:7px;background:rgba(255,255,255,.08)}
+.etapas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.et{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);display:flex;gap:10px;transition:all .4s}
+.et .n{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;font:600 12px "Inter Tight";border:1.5px solid rgba(255,255,255,.2);transition:all .4s}
+.et b{font-weight:600;font-size:14px;display:block}.et small{color:var(--tx2);font-size:12.5px;line-height:1.3;display:block}
+.et.on{border-color:rgba(198,255,61,.4);background:rgba(198,255,61,.06)}.et.on .n{background:var(--lime);color:#0b1400;border-color:var(--lime)}
+.linha-tempo{border-radius:16px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.07);padding:14px 16px;position:relative}
+.lt-topo{display:grid;grid-template-columns:90px 1fr;align-items:end;margin-bottom:10px}
+.lt-topo small{display:block;color:var(--tx2);font:600 10.5px "Inter Tight";letter-spacing:.12em}
+.lt-topo b{font:600 18px "JetBrains Mono"}
+.regua{display:flex;justify-content:space-between;color:#6f7896;font:500 11px "JetBrains Mono"}
+.trilha{display:grid;grid-template-columns:90px 1fr;align-items:center;height:42px;margin-top:6px}
+.trilha>span{font:700 11px "Inter Tight";letter-spacing:.08em;display:flex;align-items:center;gap:6px}
+.trilha .faixa{height:34px;border-radius:8px;position:relative;overflow:hidden;background:rgba(255,255,255,.03)}
+.faixa .seg{position:absolute;top:0;bottom:0;border-radius:7px;transition:left .7s cubic-bezier(.6,0,.2,1),width .7s cubic-bezier(.6,0,.2,1),opacity .5s}
+.t-voz .seg{background:rgba(236,197,72,.16);border:1px solid rgba(236,197,72,.5)}
+.t-voz .seg::after{content:"";position:absolute;inset:6px 4px;background:repeating-linear-gradient(90deg,rgba(236,197,72,.85) 0 2px,transparent 2px 5px);-webkit-mask:linear-gradient(180deg,transparent 0,#000 30%,#000 70%,transparent);mask:radial-gradient(ellipse at center,#000 40%,transparent 75%)}
+.t-voz .seg.silencio{background:repeating-linear-gradient(45deg,rgba(255,90,90,.12) 0 6px,transparent 6px 12px);border-color:rgba(255,90,90,.5)}
+.t-voz .seg.silencio::after{display:none}
+.t-cena .seg{background:linear-gradient(90deg,#1c2a55,#2c3f7c);border:1px solid rgba(111,134,255,.5)}
+.t-leg .seg{background:rgba(198,255,61,.14);border:1px solid rgba(198,255,61,.5);opacity:0;color:#dfffa0;font:600 10.5px "Inter Tight";display:flex;align-items:center;padding:0 6px;white-space:nowrap;overflow:hidden}
+.t-leg .seg.on{opacity:1}
+.t-sfx .seg{width:4px!important;background:#ff7ad9;border-radius:2px;opacity:0}.t-sfx .seg.on{opacity:1}
+.cabeca{position:absolute;top:10px;bottom:10px;width:2px;background:var(--lime);box-shadow:0 0 12px var(--lime);left:106px;transition:left .1s linear}
+.cabeca b{position:absolute;top:-2px;left:50%;transform:translateX(-50%);width:30px;height:30px;border-radius:50%;background:var(--lime);color:#0b1400;font:700 11px "Inter Tight";display:grid;place-items:center;box-shadow:0 0 20px rgba(198,255,61,.7)}
+.compat{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:30px}
+.compat .lin{display:flex;align-items:center;gap:10px;padding:9px 12px 9px 14px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:14px;min-width:270px}
+.compat .lin svg{width:18px}.compat .lin em{font-style:normal;color:var(--tx2)}
+.tg{margin-left:auto;width:36px;height:20px;border-radius:99px;background:#34c759;position:relative}.tg::after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+
+/* ---------- VITRINE (clara) ---------- */
+.vitrine{padding:100px 0 110px;overflow:hidden;text-align:center}
+.letreiro{position:absolute;top:120px;left:0;white-space:nowrap;font:600 clamp(80px,14vw,190px)/1 "Inter Tight";letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.2px rgba(13,18,34,.07);animation:corre 40s linear infinite;pointer-events:none}
+@keyframes corre{to{transform:translateX(-50%)}}
+.vitrine h2,.vitrine .sub{position:relative}
+.vitrine .sub{margin:16px auto 0}
+.abas{display:inline-flex;gap:6px;padding:5px;border-radius:99px;background:#fff;border:1px solid #e3e6ee;margin:36px 0 34px;box-shadow:0 6px 20px rgba(13,18,34,.06);flex-wrap:wrap;justify-content:center}
+.abas button{border:0;background:none;font:600 14px "Inter Tight";padding:10px 18px;border-radius:99px;color:#5b6478;cursor:pointer;display:flex;align-items:center;gap:8px}
+.abas button i{width:60px;height:3px;border-radius:3px;background:#e3e6ee;overflow:hidden;display:none}
+.abas button i b{display:block;height:100%;width:0;background:#6a8f00}
+.abas button.on{background:var(--tx-c);color:#fff}.abas button.on i{display:block;background:rgba(255,255,255,.2)}.abas button.on i b{background:var(--lime)}
+.palco{display:grid;grid-template-columns:auto 1fr;gap:70px;align-items:center;text-align:left;max-width:940px;margin:0 auto}
+.tela{width:300px;position:relative}
+.tela::before{content:"";position:absolute;inset:-14px;border:1.5px solid #c9cdd8;border-radius:30px;-webkit-mask:linear-gradient(#000 0 0) top/100% 16px no-repeat,linear-gradient(#000 0 0) bottom/100% 16px no-repeat,linear-gradient(#000 0 0) left/16px 100% no-repeat,linear-gradient(#000 0 0) right/16px 100% no-repeat;mask:conic-gradient(from 0deg,#000 0 0) ;opacity:.0}
+.tela video{width:300px;aspect-ratio:9/16;object-fit:cover;border-radius:22px;box-shadow:0 40px 80px rgba(13,18,34,.25),0 0 0 6px #fff,0 0 0 7px #e3e6ee;background:#000}
+.tela .chip{position:absolute;top:-46px;left:0;display:flex;align-items:center;gap:6px;font:700 11px "Inter Tight";letter-spacing:.12em;padding:8px 12px;border-radius:99px;background:#fff;box-shadow:0 6px 20px rgba(13,18,34,.1)}
+.tela .tempo{position:absolute;top:-38px;right:0;font:500 12px "JetBrains Mono";color:#8a92a6}
+.palco h3{font-weight:600;font-size:clamp(30px,3.4vw,42px);letter-spacing:-.03em;line-height:1.05}
+.palco p{margin-top:16px;color:var(--tx2-c);font-size:17px;max-width:420px}
+.palco ul{list-style:none;margin-top:22px;display:grid;gap:10px}
+.palco li{display:flex;gap:10px;align-items:center;font-size:15.5px}.palco li svg{width:18px;color:#5c7d00;flex:none}
+.troca{transition:opacity .35s}
+
+/* ---------- PARA QUEM É ---------- */
+.dores{padding:100px 0 90px;text-align:center}
+.dores .sub{margin:16px auto 50px}
+.cartoes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.dor{border-radius:24px;padding:16px;background:linear-gradient(180deg,#121830,#0d1224);border:1px solid var(--line);text-align:center}
+.dor .cena{height:220px;border-radius:16px;background:#0a0e1c;border:1px solid rgba(255,255,255,.06);position:relative;overflow:hidden;text-align:left;padding:16px}
+.dor h3{font-weight:600;font-size:19px;letter-spacing:-.01em;margin:22px 10px 10px;line-height:1.25}
+.dor p{color:var(--tx2);font-size:14.5px;margin:0 12px 14px}
+.notas b{display:flex;justify-content:space-between;font:600 13px "Inter Tight";color:#ffd56a;margin-bottom:10px}
+.notas b em{font-style:normal;background:rgba(255,213,106,.12);padding:2px 8px;border-radius:99px;font-size:11.5px}
+.notas li{list-style:none;display:flex;align-items:center;gap:8px;font-size:13px;color:#c4cbe0;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.notas li::before{content:"";width:14px;height:14px;border-radius:50%;border:1.5px solid #4b5675;flex:none}
+.notas li:nth-child(n+5){opacity:.45}
+.relogio{display:grid;place-items:center;height:100%;gap:10px}
+.relogio .mostrador{width:110px;height:110px;border-radius:50%;border:3px solid #2a3557;position:relative}
+.relogio .mostrador i{position:absolute;left:50%;bottom:50%;width:3px;height:42px;margin-left:-1.5px;background:var(--tx);border-radius:3px;transform-origin:bottom;animation:gira 6s linear infinite}
+.relogio .mostrador i+i{height:30px;background:var(--lime);animation-duration:60s}
+@keyframes gira{to{transform:rotate(360deg)}}
+.relogio .h{font:600 30px "JetBrains Mono";letter-spacing:-.02em}
+.relogio .b{width:85%;height:6px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}.relogio .b i{display:block;height:100%;width:94%;background:linear-gradient(90deg,#ff9f43,#ff5e57)}
+.relogio small{color:var(--tx2);font-size:12px}
+.grafico{height:100%;display:flex;flex-direction:column}
+.grafico .top{display:flex;justify-content:space-between;font-size:12.5px;color:var(--tx2)}
+.grafico .num{font:700 34px "JetBrains Mono";color:#fff;margin:6px 0 0;letter-spacing:-.03em}
+.grafico .num small{font:500 12px "Inter Tight";color:#ff7a7a;margin-left:6px}
+.grafico svg{flex:1;width:100%}
+/* fechamento */
+.fecho{padding:0 0 100px}
+.fecho .bx{border-radius:28px;background:linear-gradient(180deg,#121a34,#0b1022);border:1px solid rgba(198,255,61,.18);text-align:center;padding:48px 30px;box-shadow:0 30px 80px rgba(0,0,0,.4);max-width:820px;margin:0 auto}
+.fecho h3{font-weight:600;font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;line-height:1.2}
+.fecho p{color:var(--tx2);margin:12px 0 26px}
+
+/* ---------- FEITOS COM ---------- */
+.feitos{padding:100px 0;text-align:center;overflow:hidden}
+.feitos .sub{margin:16px auto 0}
+.esteira{margin-top:50px;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.esteira .trilho{display:flex;gap:18px;width:max-content;animation:corre 45s linear infinite}
+.esteira:hover .trilho{animation-play-state:paused}
+.esteira figure{width:210px;flex:none;border-radius:18px;overflow:hidden;box-shadow:0 20px 40px rgba(13,18,34,.2);position:relative;transition:transform .3s}
+.esteira figure:hover{transform:translateY(-6px)}
+.esteira img{width:210px;height:auto;aspect-ratio:9/16;object-fit:cover}
+.esteira figcaption{position:absolute;top:10px;left:10px;font:700 10px "Inter Tight";letter-spacing:.12em;padding:5px 9px;border-radius:99px;background:rgba(11,16,32,.75);color:var(--lime);backdrop-filter:blur(6px)}
+
+/* ---------- INCLUSO ---------- */
+.incluso{padding:100px 0;text-align:center}
+.incluso .sub{margin:16px auto 50px}
+.inc{border-radius:24px;padding:14px;background:linear-gradient(180deg,#121830,#0d1224);border:1px solid var(--line);text-align:center}
+.inc .cena{height:200px;border-radius:16px;background:#0a0e1c;border:1px solid rgba(255,255,255,.06);position:relative;overflow:hidden;display:grid;place-items:center}
+.inc .tagi{display:inline-flex;align-items:center;gap:6px;margin-top:20px;font:700 11px "Inter Tight";letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:99px;background:rgba(198,255,61,.08);border:1px solid rgba(198,255,61,.3);color:var(--lime)}
+.inc .tagi svg{width:12px}
+.inc h3{font-weight:600;font-size:21px;margin:12px 0 4px}
+.inc .lead{font-size:15px;color:#dfe5f5}.inc .lead mark{background:none;color:var(--lime)}
+.inc p.p{color:var(--tx2);font-size:14.5px;margin:12px 12px 16px}
+.marca{display:grid;gap:14px;justify-items:center}
+.marca .cores{display:flex;gap:10px}.marca .cores i{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 3px #0a0e1c,0 0 0 4px rgba(255,255,255,.15);animation:respira 3s ease-in-out infinite}
+.marca .cores i:nth-child(2){animation-delay:.3s}.marca .cores i:nth-child(3){animation-delay:.6s}.marca .cores i:nth-child(4){animation-delay:.9s}
+@keyframes respira{50%{transform:translateY(-6px)}}
+.marca .vozes{display:flex;gap:6px;font-size:12px}.marca .vozes span{padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:var(--tx2)}
+.marca .vozes span.on{background:rgba(198,255,61,.12);border-color:rgba(198,255,61,.5);color:var(--lime)}
+.marca .onda{display:flex;gap:3px;align-items:center;height:26px}.marca .onda i{width:3px;border-radius:3px;background:var(--lime);animation:onda 1.1s ease-in-out infinite}
+@keyframes onda{50%{transform:scaleY(.3)}}
+.janelinha{width:84%;border-radius:12px;background:#f8f8f6;color:#1d1d1f;text-align:left;box-shadow:0 20px 40px rgba(0,0,0,.5);overflow:hidden;font-size:12.5px}
+.janelinha .bar{display:flex;gap:5px;padding:8px 10px;border-bottom:1px solid #eee}.janelinha .bar i{width:8px;height:8px;border-radius:50%;background:#ff5f57}.janelinha .bar i+i{background:#febc2e}.janelinha .bar i+i+i{background:#28c840}
+.janelinha ul{list-style:none;padding:6px 12px 10px}
+.janelinha li{display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid #f0f0f0;font-weight:500}
+.janelinha li i{width:14px;height:14px;border-radius:4px;border:1.5px solid #c7c7cc;flex:none;transition:all .3s}
+.janelinha li.on i{background:#34c759;border-color:#34c759;box-shadow:inset 0 0 0 2px #34c759}
+.dm{width:84%;display:grid;gap:8px;text-align:left;font-size:12.5px}
+.dm .c{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:8px 10px;color:#c8cfe3}
+.dm .c b{color:#fff}.dm .c mark{background:var(--lime);color:#0b1400;padding:0 4px;border-radius:4px;font:700 11px "JetBrains Mono"}
+.dm .r{justify-self:end;background:linear-gradient(135deg,#7b5cff,#c04bff);color:#fff;border-radius:14px 14px 4px 14px;padding:8px 12px;max-width:82%;opacity:0;transform:translateY(8px);transition:all .4s}
+.dm.on .r{opacity:1;transform:none}
+
+/* ---------- CRIADOR ---------- */
+.criador{padding:100px 0}
+.criador .wrap{display:grid;grid-template-columns:380px 1fr;gap:70px;align-items:center;max-width:960px}
+.foto{border-radius:60px 60px 60px 20px;overflow:hidden;box-shadow:0 30px 70px rgba(13,18,34,.25),0 0 0 8px #fff,0 0 0 9px #e3e6ee;background:#0b1020}
+.foto img{width:100%;height:auto;aspect-ratio:1/1.1;object-fit:cover}
+.criador h2{font-size:clamp(38px,4.4vw,52px);margin:14px 0 14px}
+.redes{display:flex;align-items:center;gap:8px;color:#5b6478;font-size:14px}
+.redes a{width:32px;height:32px;border-radius:9px;border:1px solid #dfe3ec;display:grid;place-items:center;background:#fff;text-decoration:none}
+.redes svg{width:15px}
+.criador p.p{margin-top:18px;font-size:16.5px;max-width:520px}
+
+/* ---------- OFERTA ---------- */
+.oferta{padding:100px 0 110px}
+.oferta::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 40% at 50% 30%,rgba(198,255,61,.07),transparent 70%),repeating-linear-gradient(90deg,rgba(255,255,255,.015) 0 1px,transparent 1px 80px);pointer-events:none}
+.oferta .bx{position:relative;max-width:600px;margin:0 auto;border-radius:30px;background:linear-gradient(180deg,#141b36,#0b1022 60%);border:1px solid rgba(255,255,255,.12);box-shadow:0 50px 120px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);padding:40px 34px 0;text-align:center;overflow:hidden}
+.voo{position:relative;height:150px;margin:24px 0 10px}
+.voo .ar{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:76px;height:94px;border-radius:12px;border:2px solid var(--lime);background:rgba(198,255,61,.08);display:grid;place-items:center;font:700 13px "JetBrains Mono";color:var(--lime);box-shadow:0 0 40px rgba(198,255,61,.3);animation:flutua 4s ease-in-out infinite}
+.voo .ar::after{content:"";position:absolute;top:-2px;right:-2px;width:20px;height:20px;background:linear-gradient(225deg,#0b1022 50%,var(--lime) 50%);border-radius:0 10px 0 4px}
+.voo small{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);font:500 12px "JetBrains Mono";color:var(--tx2);white-space:nowrap}
+.voo .lado{position:absolute;top:30px;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);opacity:.75}
+.voo .lado svg{width:22px}
+.voo .l1{left:18%}.voo .l2{right:18%}
+.voo .lado small{bottom:-22px;font-size:10.5px}
+@keyframes flutua{50%{transform:translate(-50%,-8px)}}
+.nome{display:flex;align-items:center;justify-content:center;gap:12px;font:600 34px "Inter Tight";letter-spacing:-.03em}
+.nome em{font-family:"Instrument Serif";font-weight:400}
+.nome .lgo{width:40px;height:40px;border-radius:10px;background:var(--lime);display:grid;place-items:center;color:#0b1400}
+.oferta .desc{color:var(--tx2);margin:10px auto 0;max-width:420px}
+.recebe{margin:30px 0 0;padding-top:24px;border-top:1px solid var(--line)}
+.recebe .rot{margin-bottom:14px}
+.recebe ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}
+.recebe li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);font-size:13.5px;line-height:1.3}
+.recebe li:first-child{grid-column:1/-1;background:rgba(198,255,61,.06);border-color:rgba(198,255,61,.25)}
+.recebe li svg{width:18px;flex:none;color:var(--lime)}
+.preco{margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+.preco .de{color:var(--tx2);font-size:14px}.preco .de s{opacity:.8}
+.preco .por{display:flex;align-items:flex-start;justify-content:center;gap:6px;font-weight:700;line-height:1;margin:6px 0 8px;letter-spacing:-.05em}
+.preco .por small{font-size:30px;margin-top:22px;letter-spacing:0}
+.preco .por b{font-size:clamp(84px,14vw,120px);background:linear-gradient(180deg,#fff 30%,#9aa6c6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.preco .por sup{font-size:34px;margin-top:22px;color:#c5cce0}
+.preco .parc{color:var(--tx2);font-size:14px;margin-bottom:24px}
+.preco .cta{width:100%;max-width:400px}
+.preco .aviso{display:block;margin-top:14px;color:#7f8aa8;font-size:12.5px}
+.garantia{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:center;text-align:left;margin:34px -34px 0;padding:28px 34px;border-top:1px solid var(--line);background:rgba(0,0,0,.2)}
+.garantia svg{width:120px;overflow:visible}.garantia .anel{transform-origin:60px 60px;transform-box:view-box;animation:gira 30s linear infinite}
+.garantia h3{font-weight:600;font-size:21px}
+.garantia p{color:var(--tx2);font-size:14.5px;margin-top:6px}
+
+/* ---------- FAQ ---------- */
+.faq{padding:100px 0}
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;max-width:1040px}
+.faq h2{margin-top:14px}
+details{border-top:1px solid #e1e4ec}
+details:last-child{border-bottom:1px solid #e1e4ec}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:20px 4px;font-weight:600;font-size:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400;font-size:22px;line-height:1;color:#8a92a6;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 4px 22px;color:var(--tx2-c);font-size:15.5px;max-width:600px}
+
+/* ---------- FINAL ---------- */
+.final{padding:110px 0 40px;text-align:center}
+.final .rot{text-transform:none;letter-spacing:0;font-weight:500;font-size:14px}
+.final h2{margin:16px 0 34px}
+.rodape{margin-top:90px;padding-top:30px;border-top:1px solid var(--line);display:grid;gap:12px;justify-items:center;color:#6e7896;font-size:12.5px}
+.rodape .nome{font-size:18px;gap:8px}.rodape .nome .lgo{width:26px;height:26px;border-radius:7px}
+.rodape p{max-width:720px;line-height:1.6}
+.rodape .req{color:#aab4cf;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:14px 18px;text-align:left;max-width:720px;font-size:13.5px}
+.rodape .req b{color:#fff}
+
+/* ---------- MOBILE ---------- */
+@media (max-width:900px){
+ .hero{padding-top:36px}
+ .hero .wrap,.conversa .wrap,.criador .wrap,.faq .wrap{grid-template-columns:1fr;gap:36px}
+ .hero .wrap{text-align:center}.hero .sub{margin:0 auto}.hero-lista{justify-content:center}
+ h1 br,h2 br.d{display:none}
+ .conversa .app{order:2}
+ .painel-corpo{grid-template-columns:1fr}.prev{display:none}
+ .etapas{grid-template-columns:1fr}
+ .palco{grid-template-columns:1fr;gap:30px;justify-items:center;text-align:center}.palco p{margin:16px auto 0}.palco ul{justify-items:center}
+ .cartoes{grid-template-columns:1fr;max-width:440px;margin:0 auto}
+ .criador .wrap{text-align:center;justify-items:center}.criador .foto{max-width:300px}.redes{justify-content:center}.criador p.p{margin:18px auto 0}
+ .recebe ul{grid-template-columns:1fr}
+ .garantia{grid-template-columns:1fr;justify-items:center;text-align:center}
+}
+@media (max-width:520px){
+ .wrap{width:calc(100% - 32px)}
+ .cta{padding:0 20px;font-size:14px}
+ .oferta .bx{padding:30px 18px 0}.garantia{margin:30px -18px 0;padding:26px 18px}
+ .lt-topo,.trilha{grid-template-columns:62px 1fr}.cabeca{left:78px}
+ .lt-topo b{font-size:14px}
+ .trilha>span{font-size:9.5px}
+ .msgs{height:400px}
+ .tela,.tela video{width:260px}
+ .voo .l1{left:6%}.voo .l2{right:6%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="ck" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".16"/><path d="m6 10.3 2.7 2.7L14.2 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="claude" viewBox="0 0 24 24"><path fill="#d97757" d="M4.7 15.96l4.72-2.65.08-.23-.08-.13h-.23l-.79-.05-2.7-.07-2.34-.1-2.27-.12-.57-.12L0 11.78l.06-.35.48-.32.69.06 1.52.1 2.28.16 1.65.1 2.45.26h.39l.06-.16-.14-.1-.1-.1-2.36-1.6-2.55-1.69-1.34-.97-.72-.49-.37-.46-.16-1.01.66-.72.88.06.23.06.89.69 1.91 1.48 2.49 1.83.37.3.14-.1.02-.07-.16-.27-1.36-2.45-1.45-2.49-.64-1.03-.17-.62a3 3 0 0 1-.1-.73L6.28.13 6.7 0l1 .13.42.37.62 1.41 1 2.23 1.56 3.03.46.9.24.83.09.26h.16V9l.13-1.7.24-2.1.23-2.7.08-.76.38-.91.75-.49.58.28.48.69-.07.44-.29 1.85-.56 2.9-.36 1.95h.21l.24-.24.99-1.31 1.65-2.06.73-.82.85-.9.55-.43h1.03l.76 1.13-.34 1.17-1.06 1.35-.88 1.14-1.27 1.7-.79 1.36.07.11.19-.02 2.86-.61 1.54-.28 1.84-.32.83.39.09.4-.33.8-1.97.49-2.31.46-3.44.81-.04.03.05.06 1.55.15.66.04h1.62l3.02.22.79.52.47.64-.08.49-1.21.62-1.64-.39-3.83-.91-1.31-.33h-.18v.11l1.09 1.07 2.01 1.81 2.51 2.33.13.58-.32.45-.34-.05-2.21-1.66-.85-.75-1.93-1.62h-.13v.17l.44.65 2.35 3.52.12 1.08-.17.35-.61.21-.67-.12-1.37-1.92-1.42-2.17-1.14-1.94-.14.08-.67 7.25-.32.37-.73.28-.61-.46-.32-.75.32-1.48.39-1.92.32-1.53.28-1.9.17-.63-.01-.04-.14.02-1.43 1.97-2.18 2.94-1.73 1.85-.41.16-.72-.37.07-.66.4-.59 2.39-3.04 1.44-1.88.93-1.09-.01-.16h-.05L4.13 18.56l-1.13.15-.49-.46.06-.75.23-.24 1.91-1.31z"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+ <symbol id="logo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></symbol>
+</svg>
+
+<!-- HERO -->
+<section class="hero escura" id="inicio">
+ <div class="wrap">
+  <div>
+   <span class="selo"><b></b>Skill para o Claude</span>
+   <h1>Instale essa <span class="sel"><i></i>skill</span> no <strong>Claude</strong><br>e receba seus <strong>reels</strong> prontos<br>com um único <strong>pedido</strong>.</h1>
+   <p class="sub">Mande só o assunto e receba o reel inteiro, com roteiro, narração, cenas em 3D, legenda e efeitos. Ou mande o seu vídeo cru e receba editado. Tudo com a cara da sua marca.</p>
+   <div class="hero-lista">
+    <span><svg><use href="#ck"/></svg>Sem saber editar</span>
+    <span><svg><use href="#ck"/></svg>Sem aparecer, se não quiser</span>
+    <span><svg><use href="#ck"/></svg>Pedidos em português</span>
+   </div>
+  </div>
+  <div class="vsl-col">
+   <div class="vsl-moldura"><div>
+    <div data-vsl="w2kanr59un"></div>
+    <script src="https://vsl-player-git-main-ramon-357e.vercel.app/embed.js" async></script>
+   </div></div>
+   <a class="cta" href="#oferta">Quero o AutoRells</a>
+   <small><svg width="14" height="14"><use href="#claude"/></svg>Funciona no Claude Code</small>
+  </div>
+ </div>
+</section>
+<div class="seta escura"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
+
+<!-- CONVERSA -->
+<section class="conversa escura">
+ <div class="wrap">
+  <div class="app reveal" id="app">
+   <div class="app-topo"><span class="lg"><svg><use href="#claude"/></svg></span><div><b>Fazer meu reel</b><small>Claude</small></div><div class="ctl"><i>❚❚</i><i>↻</i></div></div>
+   <div class="msgs" id="msgs">
+    <div class="m eu" data-p="0"><div class="arq"><span class="ic">SKILL</span><div><b>autorells.skill</b><small>Skill do Claude</small></div></div></div>
+    <div class="m ia" data-p="0">Recebi! Instalando o AutoRells e configurando a sua marca…<div class="prog"><i></i></div></div>
+    <div class="m ia" data-p="0">Pronto. Cores, mascote e voz configurados. <span class="ok">Me diga o assunto ou mande um vídeo.</span></div>
+    <div class="m eu" data-p="1">Faz um vídeo de 30 s sobre a nova função do ChatGPT, com a palavra AGENTE no final</div>
+    <div class="m ia" data-p="2">Feito! Roteiro, narração, cenas 3D, legenda e efeitos. <span class="ok">Pronto pra postar.</span>
+     <div class="vid"><video src="assets/demo-3d.mp4" poster="assets/demo-3d.jpg" muted loop playsinline preload="none"></video><span>0:34 · pronto</span></div></div>
+   </div>
+   <div class="app-pe"><div class="passo" id="passoTxt"><b>Passo 1 de 3</b> · Instale a skill</div><div class="caixa"><span id="digita">Responder ao Claude…</span><i>↑</i></div></div>
+  </div>
+  <div class="reveal">
+   <h2>Você <strong>pede</strong>,<br>o Claude <span class="sel"><i></i>produz</span>.</h2>
+   <p class="sub" style="margin-top:18px">Você instala a skill uma vez e conversa com o Claude como falaria com um editor. Ele já sabe a fórmula do roteiro, a ordem de cada etapa e o estilo das cenas.</p>
+   <ol class="passos" id="passos">
+    <li class="on"><span class="n">1</span><div><b>Instale a skill no Claude.</b><small>Ele configura tudo e pergunta suas cores, mascote e voz.</small></div></li>
+    <li><span class="n">2</span><div><b>Mande o assunto ou o vídeo.</b><small>Em português, do seu jeito. Sem comando pra decorar.</small></div></li>
+    <li><span class="n">3</span><div><b>Receba o reel pronto.</b><small>Quer mudar algo? É só pedir o ajuste ali mesmo.</small></div></li>
+   </ol>
+  </div>
+ </div>
+</section>
+<div class="seta escura"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
+
+<!-- PAINEL -->
+<section class="pratica escura">
+ <div class="wrap">
+  <h2 class="reveal">Mandou o vídeo cru?<br>Ele <span class="sel"><i></i>edita</span>.</h2>
+  <p class="sub reveal">Corta as pausas e os erros, legenda palavra por palavra, dá zoom nos momentos fortes e coloca os efeitos. Você só manda o vídeo.</p>
+  <div class="painel reveal" id="painel">
+   <div class="painel-topo"><span class="lgo"><svg width="18" height="18"><use href="#logo"/></svg></span><b>AUTORELLS · MODO EDIÇÃO</b><span class="pill"><svg width="14" height="14"><use href="#claude"/></svg>Claude</span></div>
+   <div class="painel-corpo">
+    <div class="prev"><video src="assets/demo-mascote.mp4" poster="assets/demo-mascote.jpg" muted loop playsinline preload="none"></video></div>
+    <div>
+     <div class="ped"><span class="tag">VOCÊ</span>“Corta as pausas e coloca legenda amarela.”</div>
+     <div class="etapas">
+      <div class="et" data-e="0"><span class="n">1</span><div><b>Acha as pausas</b><small>Silêncios e frases repetidas</small></div></div>
+      <div class="et" data-e="1"><span class="n">2</span><div><b>Emenda as falas</b><small>Uma na outra, sem vazio</small></div></div>
+      <div class="et" data-e="2"><span class="n">3</span><div><b>Legenda e efeitos</b><small>Cada palavra na hora certa</small></div></div>
+     </div>
+     <div class="linha-tempo" id="lt">
+      <div class="lt-topo"><div><small>DURAÇÃO</small><b id="dur">14,0 s</b></div><div class="regua"><span>00:00</span><span>00:03</span><span>00:06</span><span>00:09</span><span>00:12</span></div></div>
+      <div class="trilha t-voz"><span style="color:#ecc548">● VOZ</span><div class="faixa" id="fVoz"></div></div>
+      <div class="trilha t-cena"><span style="color:#8fa2ff">● VÍDEO</span><div class="faixa" id="fCena"></div></div>
+      <div class="trilha t-leg"><span style="color:var(--lime)">● LEGENDA</span><div class="faixa" id="fLeg"></div></div>
+      <div class="trilha t-sfx"><span style="color:#ff7ad9">● EFEITOS</span><div class="faixa" id="fSfx"></div></div>
+      <div class="cabeca" id="cab"><b>IA</b></div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="compat reveal">
+   <span class="rot">Funciona com</span>
+   <span class="lin"><svg><use href="#claude"/></svg>Claude <em>/ Claude Code</em><i class="tg"></i></span>
+   <span class="lin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Mac, Windows <em>ou Linux</em><i class="tg"></i></span>
+  </div>
+ </div>
+</section>
+
+<!-- VITRINE -->
+<section class="vitrine clara" id="exemplos">
+ <div class="letreiro" aria-hidden="true">AutoRells ✦ AutoRells ✦ AutoRells ✦ AutoRells ✦ AutoRells ✦ AutoRells ✦ </div>
+ <div class="wrap">
+  <h2 class="reveal">Um assunto vira<br>um <span class="sel"><i></i>reel</span> completo.</h2>
+  <p class="sub reveal">Cenas em 3D com mascote, telas de produto realistas ou explicação animada. Tudo feito pela IA a partir de uma frase.</p>
+  <div class="abas reveal" id="abas" role="tablist">
+   <button class="on" data-a="0" role="tab">Cenas 3D<i><b></b></i></button>
+   <button data-a="1" role="tab">Telas de produto<i><b></b></i></button>
+   <button data-a="2" role="tab">Mascote explicando<i><b></b></i></button>
+  </div>
+  <div class="palco reveal">
+   <div class="tela"><span class="chip">✦ <span id="vChip">CENAS 3D</span></span><span class="tempo"><span id="vT">0:00</span> / 0:09</span>
+    <video id="vVid" src="assets/demo-3d.mp4" poster="assets/demo-3d.jpg" muted playsinline preload="metadata"></video></div>
+   <div class="troca" id="vTxt"></div>
+  </div>
+ </div>
+</section>
+
+<!-- PARA QUEM É -->
+<section class="dores escura">
+ <div class="wrap">
+  <span class="rot reveal">Para quem é</span>
+  <h2 class="reveal" style="margin-top:16px">Ideia você tem.<br>O difícil é <span class="sel"><i></i>produzir</span>.</h2>
+  <p class="sub reveal">Se você se vê em uma dessas situações, o AutoRells foi feito pra você.</p>
+  <div class="cartoes">
+   <article class="dor reveal"><div class="cena notas"><b>Ideias de vídeo <em>14 paradas</em></b><ul><li>Função nova do ChatGPT</li><li>3 skills do Claude Code</li><li>Como automatizar a DM</li><li>Ferramenta que ninguém usa</li><li>Comparativo de IAs</li><li>Prompt que economiza horas</li></ul></div>
+    <h3>Tem uma lista de ideias parada no celular.</h3><p>Cada vídeo custa uma tarde de trabalho. Então a lista só cresce e o perfil fica sem post.</p></article>
+   <article class="dor reveal"><div class="cena"><div class="relogio"><div class="mostrador"><i></i><i></i></div><div class="h">4h12</div><div class="b"><i></i></div><small>editando 1 reel de 40 s</small></div></div>
+    <h3>Perde a tarde inteira pra postar um reel.</h3><p>Roteiro, gravação, corte, legenda palavra por palavra, imagem, zoom, música. Quando acaba, não sobra energia pro próximo.</p></article>
+   <article class="dor reveal"><div class="cena grafico"><div class="top"><span>Visualizações · último reel</span><span>48 h</span></div><div class="num">200<small>▼ travou</small></div>
+    <svg viewBox="0 0 300 100" preserveAspectRatio="none"><defs><linearGradient id="gg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff6b6b" stop-opacity=".35"/><stop offset="1" stop-color="#ff6b6b" stop-opacity="0"/></linearGradient></defs><path d="M0 95 C40 60 60 52 90 50 S150 49 300 48 L300 100 L0 100Z" fill="url(#gg)"/><path d="M0 95 C40 60 60 52 90 50 S150 49 300 48" fill="none" stroke="#ff6b6b" stroke-width="2.5"/></svg></div>
+    <h3>Pede pra IA e recebe um vídeo genérico.</h3><p>“Faz um vídeo bonito” não funciona. Ela entrega algo sem graça, estraga o que estava bom quando você pede ajuste, e o vídeo trava nas 200 visualizações.</p></article>
+  </div>
+ </div>
+</section>
+<section class="fecho escura">
+ <div class="wrap"><div class="bx reveal">
+  <h3>Nos três casos, a saída é uma só:<br>você pede e o AutoRells produz.</h3>
+  <p>A IA já começa sabendo o que fazer, do roteiro à conferência dos quadros. Você só diz o assunto.</p>
+  <a class="cta" href="#oferta">Quero o AutoRells</a>
+ </div></div>
+</section>
+
+<!-- FEITOS COM -->
+<section class="feitos clara">
+ <div class="wrap">
+  <span class="selo reveal"><b></b>Prova</span>
+  <h2 class="reveal" style="margin-top:18px">Feitos <span class="sel"><i></i>100%</span> com<br>o AutoRells.</h2>
+  <p class="sub reveal">Os reels do meu perfil e a apresentação desta página foram produzidos com a mesma skill que você vai receber.</p>
+ </div>
+ <div class="esteira reveal"><div class="trilho" id="trilho"></div></div>
+</section>
+
+<!-- INCLUSO -->
+<section class="incluso escura">
+ <div class="wrap">
+  <span class="rot reveal">Vem junto</span>
+  <h2 class="reveal" style="margin-top:16px">Além da skill,<br>você recebe <span class="sel"><i></i>+3 extras</span></h2>
+  <p class="sub reveal">A identidade da sua marca, o kit de telas e o texto de cada post.</p>
+  <div class="cartoes">
+   <article class="inc reveal"><div class="cena"><div class="marca"><div class="cores"><i style="background:#c6ff3d"></i><i style="background:#6f86ff"></i><i style="background:#ff7a59"></i><i style="background:#0b1020"></i></div>
+    <div class="onda"><i style="height:10px"></i><i style="height:20px;animation-delay:.1s"></i><i style="height:14px;animation-delay:.2s"></i><i style="height:24px;animation-delay:.3s"></i><i style="height:12px;animation-delay:.4s"></i><i style="height:18px;animation-delay:.5s"></i><i style="height:9px;animation-delay:.6s"></i><i style="height:22px;animation-delay:.7s"></i><i style="height:13px;animation-delay:.8s"></i></div>
+    <div class="vozes"><span>Voz pronta</span><span class="on">Clonar a sua</span><span>Gravar</span></div></div></div>
+    <span class="tagi"><svg viewBox="0 0 16 16"><path d="m3.5 8.3 2.9 2.9 6-6.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Extra 1</span>
+    <h3>Identidade da sua marca</h3><p class="lead">Cores, mascote e voz. <mark>Seus vídeos com a sua cara.</mark></p>
+    <p class="p">O Claude configura com você as cores, o mascote e a voz: uma voz pronta, a sua clonada ou a narração que você gravar.</p></article>
+   <article class="inc reveal"><div class="cena"><div class="janelinha" id="jan"><div class="bar"><i></i><i></i><i></i></div><ul><li><i></i>Roteiro com gancho</li><li><i></i>Narração com a sua voz</li><li><i></i>Cenas em 3D</li><li><i></i>Legenda palavra por palavra</li></ul></div></div>
+    <span class="tagi"><svg viewBox="0 0 16 16"><path d="m3.5 8.3 2.9 2.9 6-6.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Extra 2</span>
+    <h3>Kit de telas realistas</h3><p class="lead">Janelas, listas e cliques. <mark>Visual de VSL profissional.</mark></p>
+    <p class="p">Quando o vídeo mostra um produto ou um passo a passo, a IA monta telas de app com cursor, checklist e carimbos, como nesta página.</p></article>
+   <article class="inc reveal"><div class="cena"><div class="dm" id="dm"><div class="c"><b>@seguidor</b> comentou: <mark>AGENTE</mark></div><div class="c"><b>@outra.pessoa</b> comentou: <mark>AGENTE</mark> 🔥</div><div class="r">Oi! Aqui está o link que eu prometi no vídeo 👇</div></div></div>
+    <span class="tagi"><svg viewBox="0 0 16 16"><path d="m3.5 8.3 2.9 2.9 6-6.4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Extra 3</span>
+    <h3>Post e ficha do ManyChat</h3><p class="lead">Legenda, hashtags e CTA. <mark>Prontos a cada vídeo.</mark></p>
+    <p class="p">Junto com cada reel vem o texto do post, as hashtags, a capa 9:16 e a ficha da automação de comentários do ManyChat.</p></article>
+  </div>
+  <div style="margin-top:44px" class="reveal"><a class="cta" href="#oferta">Quero o AutoRells</a></div>
+ </div>
+</section>
+
+<!-- CRIADOR -->
+<section class="criador clara">
+ <div class="wrap">
+  <div class="foto reveal"><img src="assets/mascote.webp" alt="Mascote do perfil ramonx.ia" width="640" height="704" loading="lazy"></div>
+  <div class="reveal">
+   <span class="rot">Quem criou o AutoRells</span>
+   <h2>Ramon.</h2>
+   <div class="redes"><a href="https://instagram.com/ramonx.ia" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>@ramonx.ia</div>
+   <p class="p">Eu crio reels sobre ferramentas de IA sem aparecer: quem aparece é esse mascote. O AutoRells é exatamente a skill que eu uso pra produzir esses vídeos, do roteiro ao MP4.</p>
+   <p class="p">Eu transformei esse processo num arquivo que você instala no seu Claude, com a identidade da SUA marca, pra produzir todo dia sem precisar editar.</p>
+  </div>
+ </div>
+</section>
+
+<!-- OFERTA -->
+<section class="oferta escura" id="oferta">
+ <div class="wrap"><div class="bx reveal">
+  <span class="selo"><b></b>Seus reels com 1 pedido</span>
+  <div class="voo"><span class="lado l1"><svg viewBox="0 0 24 24" fill="none" stroke="#9aa6c6" stroke-width="1.8"><path d="M4 6h16v12H4z"/><path d="M10 9v6l5-3z" fill="#9aa6c6"/></svg><small>Seu vídeo</small></span><span class="ar">.skill</span><small>autorells.skill</small><span class="lado l2"><svg><use href="#claude"/></svg><small>Claude</small></span></div>
+  <div class="nome"><span class="lgo"><svg width="24" height="24"><use href="#logo"/></svg></span><span>Auto<em>Rells</em></span></div>
+  <p class="desc">Instale no Claude e produza reels prontos a partir do assunto, ou edite os vídeos que você gravou, só pedindo em português.</p>
+  <div class="recebe"><div class="rot">O que você recebe</div><ul>
+   <li><svg><use href="#ck"/></svg>Skill AutoRells completa: modo criação e modo edição</li>
+   <li><svg><use href="#ck"/></svg>Passo a passo de instalação</li>
+   <li><svg><use href="#ck"/></svg>Configuração da sua marca: cores, mascote e voz</li>
+   <li><svg><use href="#ck"/></svg>Roteiro, narração, cenas 3D, legenda e efeitos</li>
+   <li><svg><use href="#ck"/></svg>Corte de pausas, legenda e zoom no vídeo gravado</li>
+   <li><svg><use href="#ck"/></svg>Extra: kit de telas realistas</li>
+   <li><svg><use href="#ck"/></svg>Extra: post, capa e ficha do ManyChat</li>
+   <li><svg><use href="#ck"/></svg>Atualizações da skill</li>
+  </ul></div>
+  <div class="preco">
+   <div class="de" id="precoDe">de <s>R$ 197</s> por</div>
+   <div class="por"><small>R$</small><b id="precoPor">94</b><sup>,30</sup></div>
+   <div class="parc" id="precoParc">ou em até 12x no cartão</div>
+   <a class="cta" id="checkout" href="https://pay.cakto.com.br/tapobu3_1405818">Quero o AutoRells</a>
+   <span class="aviso">Requer o plano pago do Claude (Pro ou Max), contratado à parte</span>
+  </div>
+  <div class="garantia">
+   <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/><radialGradient id="sg"><stop offset="0" stop-color="#2a3a1a"/><stop offset="1" stop-color="#121a0a"/></radialGradient></defs>
+    <path d="M60 2l7 6 9-2 4 8 9 1 1 9 8 4-2 9 6 7-6 7 2 9-8 4-1 9-9 1-4 8-9-2-7 6-7-6-9 2-4-8-9-1-1-9-8-4 2-9-6-7 6-7-2-9 8-4 1-9 9-1 4-8 9 2z" fill="url(#sg)" stroke="#c6ff3d" stroke-width="1.5"/>
+    <g class="anel"><text font-family="Inter Tight" font-size="8.6" font-weight="700" letter-spacing="2.2" fill="#c6ff3d"><textPath href="#circ">7 DIAS DE GARANTIA ✦ SATISFAÇÃO OU REEMBOLSO ✦</textPath></text></g>
+    <text x="60" y="66" text-anchor="middle" font-family="Inter Tight" font-size="34" font-weight="700" fill="#fff">7</text><text x="60" y="80" text-anchor="middle" font-family="Inter Tight" font-size="8" font-weight="700" letter-spacing="2" fill="#c6ff3d">DIAS</text></svg>
+   <div><h3>7 dias de garantia</h3><p>Instale, faça seus vídeos e teste. Se não fizer sentido pra você, peça o reembolso em até 7 dias.</p></div>
+  </div>
+ </div></div>
+</section>
+
+<!-- FAQ -->
+<section class="faq clara">
+ <div class="wrap">
+  <div class="reveal"><span class="rot">Antes de começar</span><h2>Dúvidas?<br>Vamos <span class="sel"><i></i>direto</span> ao ponto.</h2></div>
+  <div class="reveal">
+   <details><summary>Preciso saber editar ou programar?</summary><p>Não. Você conversa com o Claude em português. Ele roda os comandos, monta as cenas e confere os quadros sozinho. Você só aprova o roteiro e pede ajustes, se quiser.</p></details>
+   <details><summary>O que eu preciso ter?</summary><p>Um computador (Mac, Windows ou Linux) e o plano pago do Claude (Pro ou Max) para usar o Claude Code. Na instalação, o próprio Claude instala o que falta.</p></details>
+   <details><summary>Preciso aparecer ou gravar minha voz?</summary><p>Não. No modo criação, o vídeo é feito com mascote e cenas 3D, sem você aparecer. A narração pode usar uma voz pronta, a sua voz clonada ou um áudio que você gravar ou gerar em outra ferramenta.</p></details>
+   <details><summary>E se eu já gravo meus vídeos?</summary><p>Use o modo edição: mande o vídeo cru e peça o que quer. Ele corta pausas e erros, enquadra em 9:16, legenda palavra por palavra, dá zoom nos momentos fortes e coloca efeitos.</p></details>
+   <details><summary>Quanto tempo leva pra configurar?</summary><p>A instalação e a configuração da marca levam poucos minutos de conversa. Depois disso, cada vídeo começa com uma frase sua.</p></details>
+   <details><summary>Os vídeos ficam com a cara de outra pessoa?</summary><p>Não. A skill não traz identidade de ninguém: você escolhe as suas cores, o seu mascote, o nome do perfil e a voz. Os vídeos saem com a sua marca.</p></details>
+   <details><summary>Posso usar nos meus conteúdos e anúncios?</summary><p>Sim. Os vídeos que você produz com a skill são seus para postar no Instagram, TikTok, YouTube e onde quiser.</p></details>
+   <details><summary>Como funciona a garantia?</summary><p>Você tem 7 dias para testar. Se não fizer sentido pra você, é só pedir o reembolso dentro do prazo.</p></details>
+  </div>
+ </div>
+</section>
+
+<!-- FINAL -->
+<section class="final escura">
+ <div class="wrap">
+  <span class="rot reveal">Seu próximo reel já tem assunto.</span>
+  <h2 class="reveal">Mande o assunto.<br>E deixe o <span class="sel"><i></i>AutoRells</span> produzir.</h2>
+  <a class="cta reveal" href="#oferta">Quero o AutoRells</a>
+  <footer class="rodape">
+   <div class="nome"><span class="lgo"><svg width="16" height="16"><use href="#logo"/></svg></span><span>Auto<em>Rells</em></span></div>
+   <div>© 2026 ramonx.ia</div>
+   <p class="req"><b>Importante:</b> o AutoRells é uma skill para o Claude e precisa do <b>plano pago do Claude (Pro ou Max)</b>, contratado à parte, para funcionar. A narração com voz clonada pode usar um serviço de voz de terceiros (com plano gratuito) ou um áudio gravado por você.</p>
+   <p>O AutoRells é um produto digital: a skill, o passo a passo de instalação e os extras descritos nesta página. Claude e Claude Code são ferramentas da Anthropic, contratadas à parte e sem vínculo com este produto. Os resultados variam conforme o uso, o assunto e o perfil de cada pessoa.</p>
+  </footer>
+ </div>
+</section>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+// aparece ao rolar
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target) } }), { threshold: .12 });
+$$('.reveal').forEach(el => io.observe(el));
+
+// ---------- chat ----------
+(() => {
+  const msgs = $$('#msgs .m'), passos = $$('#passos li'), dig = $('#digita'), pt = $('#passoTxt'), v = $('#msgs video');
+  const nomes = ['Instale a skill', 'Mande o assunto ou o vídeo', 'Receba o reel pronto'];
+  const TXT = 'Faz um vídeo de 30 s sobre a nova função do ChatGPT…';
+  const espera = ms => new Promise(r => setTimeout(r, ms));
+  let rodando = false;
+  const passo = i => { passos.forEach((p, k) => p.classList.toggle('on', k === i)); pt.innerHTML = `<b>Passo ${i + 1} de 3</b> · ${nomes[i]}` };
+  async function ciclo() {
+    rodando = true;
+    while (true) {
+      msgs.forEach(m => { m.classList.remove('on'); m.style.display = 'none' }); passo(0); dig.textContent = 'Responder ao Claude…';
+      for (const i of [0, 1, 2]) { msgs[i].style.display = ''; await espera(60); msgs[i].classList.add('on'); await espera(i === 1 ? 1900 : 1100) }
+      passo(1); await espera(500);
+      for (let k = 1; k <= TXT.length; k++) { dig.textContent = TXT.slice(0, k); await espera(28) }
+      await espera(400); dig.textContent = 'Responder ao Claude…';
+      msgs[3].style.display = ''; await espera(60); msgs[3].classList.add('on'); await espera(1200);
+      passo(2); msgs[4].style.display = ''; await espera(60); msgs[4].classList.add('on'); v.preload = 'auto'; v.play().catch(() => {});
+      await espera(7500);
+    }
+  }
+  new IntersectionObserver(es => { if (es[0].isIntersecting && !rodando) ciclo() }, { threshold: .3 }).observe($('#app'));
+})();
+
+// ---------- linha do tempo (modo edição) ----------
+(() => {
+  const voz = $('#fVoz'), cena = $('#fCena'), leg = $('#fLeg'), sfx = $('#fSfx'), cab = $('#cab'), lt = $('#lt'), ets = $$('.et'), dur = $('#dur'), pv = $('#painel video');
+  // trechos [início, fim] em % da faixa, com silêncios entre eles
+  const falas = [[0, 17], [24, 41], [50, 66], [73, 92]], sil = [[17, 24], [41, 50], [66, 73]];
+  const juntas = [[0, 22], [22, 44], [44, 65], [65, 89]];
+  const palavras = ['Você manda', 'o vídeo cru', 'e recebe', 'editado'];
+  const mk = (pai, cls, a, b, txt = '') => { const s = document.createElement('i'); s.className = 'seg ' + cls; s.style.left = a + '%'; s.style.width = (b - a) + '%'; s.textContent = txt; pai.appendChild(s); return s };
+  const F = falas.map(([a, b]) => mk(voz, '', a, b)), S = sil.map(([a, b]) => mk(voz, 'silencio', a, b)), C = falas.map(([a, b]) => mk(cena, '', a, b)), CS = sil.map(([a, b]) => mk(cena, '', a, b));
+  CS.forEach(s => s.style.opacity = .35);
+  const L = juntas.map(([a, b], i) => mk(leg, '', a + .5, b - .5, palavras[i])), X = [3, 22, 44, 65, 86].map(a => mk(sfx, '', a, a + 1));
+  const espera = ms => new Promise(r => setTimeout(r, ms));
+  const cabeca = p => { const r = lt.getBoundingClientRect(), f = voz.getBoundingClientRect(); cab.style.left = (f.left - r.left + f.width * p / 100) + 'px' };
+  const etapa = i => ets.forEach((e, k) => e.classList.toggle('on', k === i));
+  let rodando = false;
+  async function ciclo() {
+    rodando = true; pv.preload = 'auto'; pv.play().catch(() => {});
+    while (true) {
+      // estado inicial
+      F.forEach((s, i) => { s.style.left = falas[i][0] + '%'; s.style.width = (falas[i][1] - falas[i][0]) + '%' });
+      C.forEach((s, i) => { s.style.left = falas[i][0] + '%'; s.style.width = (falas[i][1] - falas[i][0]) + '%' });
+      S.forEach(s => s.style.opacity = 1); CS.forEach(s => s.style.opacity = .35); L.forEach(s => s.classList.remove('on')); X.forEach(s => s.classList.remove('on'));
+      etapa(-1); dur.textContent = '14,0 s'; cab.style.transition = 'none'; cabeca(0); await espera(900); cab.style.transition = 'left .1s linear';
+      // 1. varre e acha as pausas
+      etapa(0);
+      for (let p = 0; p <= 100; p += 1) { cabeca(p); await espera(22) }
+      S.forEach(s => s.style.opacity = .0); CS.forEach(s => s.style.opacity = 0); await espera(500);
+      // 2. emenda as falas
+      etapa(1);
+      F.forEach((s, i) => { s.style.left = juntas[i][0] + '%'; s.style.width = (juntas[i][1] - juntas[i][0]) + '%' });
+      C.forEach((s, i) => { s.style.left = juntas[i][0] + '%'; s.style.width = (juntas[i][1] - juntas[i][0]) + '%' });
+      for (let k = 0; k <= 10; k++) { dur.textContent = (14 - 2.4 * k / 10).toFixed(1).replace('.', ',') + ' s'; await espera(60) }
+      await espera(600);
+      // 3. legenda e efeitos
+      etapa(2); cab.style.transition = 'none'; cabeca(0); await espera(50); cab.style.transition = 'left .1s linear';
+      for (let p = 0; p <= 89; p += 1) { cabeca(p); L.forEach((s, i) => s.classList.toggle('on', p >= juntas[i][0])); X.forEach((s, i) => s.classList.toggle('on', p >= [3, 22, 44, 65, 86][i])); await espera(26) }
+      await espera(2600);
+    }
+  }
+  new IntersectionObserver(es => { if (es[0].isIntersecting && !rodando) ciclo() }, { threshold: .3 }).observe($('#painel'));
+  addEventListener('resize', () => cabeca(0));
+})();
+
+// ---------- vitrine ----------
+(() => {
+  const A = [
+    { v: 'demo-3d', chip: 'CENAS 3D', h: 'Do assunto ao<br>reel em 3D.', p: 'Você escreve uma frase. A IA faz o roteiro com gancho, a narração, as cenas com o seu mascote, a legenda e os efeitos.', l: ['Roteiro com gancho e CTA', 'Mascote atuando em cada cena', 'Legenda palavra por palavra'] },
+    { v: 'demo-telas', chip: 'TELAS DE PRODUTO', h: 'Telas que parecem<br>app de verdade.', p: 'Quando o vídeo mostra um produto ou um processo, a IA monta janelas, checklists, cursor clicando e carimbos.', l: ['Janelas no estilo Mac', 'Checklists e contadores animados', 'Ideal para VSL e oferta'] },
+    { v: 'demo-mascote', chip: 'MASCOTE EXPLICANDO', h: 'Explica qualquer<br>assunto de IA.', p: 'Notícia, ferramenta nova ou tutorial: o mascote apresenta, os objetos aparecem na palavra certa e a música acompanha o clima.', l: ['Música que muda com o clima', 'Efeitos sonoros na hora certa', 'Volume no padrão das redes'] },
+  ];
+  const vid = $('#vVid'), txt = $('#vTxt'), chip = $('#vChip'), tt = $('#vT'), bts = $$('#abas button');
+  let i = 0;
+  const ck = '<svg><use href="#ck"/></svg>';
+  function mostra(k) {
+    i = k; bts.forEach((b, n) => { b.classList.toggle('on', n === k); b.querySelector('b').style.width = '0' });
+    txt.style.opacity = 0; setTimeout(() => { txt.innerHTML = `<h3>${A[k].h}</h3><p>${A[k].p}</p><ul>${A[k].l.map(x => `<li>${ck}${x}</li>`).join('')}</ul>`; txt.style.opacity = 1 }, 250);
+    chip.textContent = A[k].chip; vid.poster = `assets/${A[k].v}.jpg`; vid.src = `assets/${A[k].v}.mp4`; vid.play().catch(() => {});
+  }
+  bts.forEach((b, n) => b.onclick = () => mostra(n));
+  vid.addEventListener('timeupdate', () => { const d = vid.duration || 9; tt.textContent = '0:' + String(Math.floor(vid.currentTime)).padStart(2, '0'); bts[i].querySelector('b').style.width = (vid.currentTime / d * 100) + '%' });
+  vid.addEventListener('ended', () => mostra((i + 1) % A.length));
+  mostra(0); vid.pause();
+  new IntersectionObserver(es => { es[0].isIntersecting ? vid.play().catch(() => {}) : vid.pause() }, { threshold: .4 }).observe(vid);
+})();
+
+// ---------- esteira de capas ----------
+(() => {
+  const C = [['001', 'EQUIPE DE AGENTES'], ['002', 'DESIGN'], ['003', 'MEMÓRIA'], ['004', 'ALERTA'], ['005', 'PESQUISA'], ['006', 'ANTHROPIC'], ['007', 'ESTA VSL']];
+  const html = C.map(([n, t]) => `<figure><img src="assets/capa-${n}.webp" alt="Capa de reel feito com o AutoRells: ${t.toLowerCase()}" width="432" height="768" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('');
+  $('#trilho').innerHTML = html + html;
+})();
+
+// ---------- extras animados ----------
+(() => {
+  const lis = $$('#jan li'), dm = $('#dm'); let k = 0;
+  setInterval(() => { k = (k + 1) % (lis.length + 3); lis.forEach((l, i) => l.classList.toggle('on', i < k)); dm.classList.toggle('on', k % 7 > 2) }, 700);
+})();
+</script>
+</body>
+</html>
