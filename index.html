@@ -9,6 +9,10 @@
 <meta property="og:description" content="Mande o assunto ou o vídeo cru. O Claude entrega o reel pronto pra postar.">
 <meta property="og:image" content="assets/capa-007.webp">
 <meta name="theme-color" content="#070a14">
+<link rel="preconnect" href="https://vsl-player-git-main-ramon-357e.vercel.app" crossorigin><link rel="preconnect" href="https://vsl-player-git-main-ramon-357e.vercel.app"><link rel="preconnect" href="https://dny90aglh5g8fi07.public.blob.vercel-storage.com">
+<link rel="preload" href="https://vsl-player-git-main-ramon-357e.vercel.app/embed.js" as="script">
+<link rel="preload" href="https://vsl-player-git-main-ramon-357e.vercel.app/api/cfg?v=w2kanr59un" as="fetch" crossorigin>
+<link rel="preload" href="https://dny90aglh5g8fi07.public.blob.vercel-storage.com/v/w2kanr59un/rn99sz/capa.jpg" as="image" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -62,7 +66,7 @@ h1 strong,h2 strong{font-weight:700}
 .vsl-col{display:flex;flex-direction:column;align-items:center;gap:22px}
 .vsl-moldura{width:min(400px,100%);border-radius:26px;padding:8px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03));box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);position:relative}
 .vsl-moldura::after{content:"";position:absolute;inset:-40px;z-index:-1;background:radial-gradient(closest-side,rgba(198,255,61,.16),transparent);filter:blur(10px)}
-.vsl-moldura>div{border-radius:20px;overflow:hidden;background:#000;aspect-ratio:9/16}
+.vsl-moldura>div{border-radius:20px;overflow:hidden;background:#000 url("https://dny90aglh5g8fi07.public.blob.vercel-storage.com/v/w2kanr59un/rn99sz/capa.jpg") center/cover no-repeat;aspect-ratio:9/16}
 .vsl-col .cta{width:min(400px,100%)}
 .vsl-col small{color:var(--tx2);font-size:13px;display:flex;align-items:center;gap:8px}
 
@@ -167,6 +171,14 @@ h1 strong,h2 strong{font-weight:700}
 .palco ul{list-style:none;margin-top:22px;display:grid;gap:10px}
 .palco li{display:flex;gap:10px;align-items:center;font-size:15.5px}.palco li svg{width:18px;color:#5c7d00;flex:none}
 .troca{transition:opacity .35s}
+.tipos{max-width:1000px;margin:84px auto 0}
+.tipos h3{font-weight:600;font-size:clamp(26px,3vw,36px);letter-spacing:-.03em;line-height:1.1}
+.tipos>p{margin:12px auto 0;color:var(--tx2-c);font-size:16.5px;max-width:560px}
+.tipos .grade{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px;text-align:left}
+.tipo{background:#fff;border:1px solid #e3e6ee;border-radius:18px;padding:18px 18px 20px;box-shadow:0 10px 30px rgba(13,18,34,.05)}
+.tipo i{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#eaffc4;border:1px solid #c5e98a;color:#38500a;font:700 13px/1 "Inter Tight";font-style:normal}
+.tipo b{display:block;margin-top:14px;font:600 16.5px/1.25 "Inter Tight";letter-spacing:-.01em}
+.tipo span{display:block;margin-top:6px;font-size:14px;line-height:1.45;color:var(--tx2-c)}
 
 /* ---------- PARA QUEM É ---------- */
 .dores{padding:100px 0 90px;text-align:center}
@@ -320,6 +332,7 @@ details p{padding:0 4px 22px;color:var(--tx2-c);font-size:15.5px;max-width:600px
  .conversa .app{order:2}
  .painel-corpo{grid-template-columns:1fr}.prev{display:none}
  .etapas{grid-template-columns:1fr}
+ .tipos .grade{grid-template-columns:repeat(2,1fr)}
  .palco{grid-template-columns:1fr;gap:30px;justify-items:center;text-align:center}.palco p{margin:16px auto 0}.palco ul{justify-items:center}
  .cartoes{grid-template-columns:1fr;max-width:440px;margin:0 auto}
  .criador .wrap{text-align:center;justify-items:center}.criador .foto{max-width:300px}.redes{justify-content:center}.criador p.p{margin:18px auto 0}
@@ -452,6 +465,20 @@ details p{padding:0 4px 22px;color:var(--tx2-c);font-size:15.5px;max-width:600px
     <video id="vVid" src="assets/demo-3d.mp4" poster="assets/demo-3d.jpg" muted playsinline preload="metadata"></video></div>
    <div class="troca" id="vTxt"></div>
   </div>
+  <div class="tipos reveal">
+   <h3>Um só pedido, <span class="sel"><i></i>vários</span> tipos de conteúdo.</h3>
+   <p>A mesma skill faz o formato que o seu perfil precisa. É só dizer o assunto e o tipo de vídeo.</p>
+   <div class="grade">
+   <article class="tipo"><i>01</i><b>Notícias de IA</b><span>Lançamentos e novidades da semana explicados em 30 segundos.</span></article>
+   <article class="tipo"><i>02</i><b>Tutoriais</b><span>Passo a passo de uma ferramenta, com as telas aparecendo na hora certa.</span></article>
+   <article class="tipo"><i>03</i><b>Listas e rankings</b><span>“5 ferramentas que…”, com contador e revelação no final.</span></article>
+   <article class="tipo"><i>04</i><b>Curiosidades e histórias</b><span>Casos que prendem do começo ao fim, com reviravolta.</span></article>
+   <article class="tipo"><i>05</i><b>Alertas e polêmicas</b><span>O assunto do momento, com os fatos conferidos antes.</span></article>
+   <article class="tipo"><i>06</i><b>Demonstração de produto</b><span>Telas realistas do seu app, site ou serviço em ação.</span></article>
+   <article class="tipo"><i>07</i><b>Comparativos</b><span>Uma ferramenta contra a outra, lado a lado, em cena.</span></article>
+   <article class="tipo"><i>08</i><b>Seu vídeo gravado</b><span>Mande o vídeo cru e receba cortado, legendado e com zoom.</span></article>
+   </div>
+  </div>
  </div>
 </section>
 
@@ -542,6 +569,7 @@ details p{padding:0 4px 22px;color:var(--tx2-c);font-size:15.5px;max-width:600px
    <li><svg><use href="#ck"/></svg>Passo a passo de instalação</li>
    <li><svg><use href="#ck"/></svg>Configuração da sua marca: cores, mascote e voz</li>
    <li><svg><use href="#ck"/></svg>Roteiro, narração, cenas 3D, legenda e efeitos</li>
+   <li><svg><use href="#ck"/></svg>Vários formatos: notícias, tutoriais, listas, demonstrações e mais</li>
    <li><svg><use href="#ck"/></svg>Corte de pausas, legenda e zoom no vídeo gravado</li>
    <li><svg><use href="#ck"/></svg>Extra: kit de telas realistas</li>
    <li><svg><use href="#ck"/></svg>Extra: post, capa e ficha do ManyChat</li>
@@ -549,7 +577,7 @@ details p{padding:0 4px 22px;color:var(--tx2-c);font-size:15.5px;max-width:600px
   </ul></div>
   <div class="preco">
    <div class="de" id="precoDe">de <s>R$ 197</s> por</div>
-   <div class="por"><small>R$</small><b id="precoPor">94</b><sup>,30</sup></div>
+   <div class="por"><small>R$</small><b id="precoPor">47</b><sup>,30</sup></div>
    <div class="parc" id="precoParc">ou em até 12x no cartão</div>
    <a class="cta" id="checkout" href="https://pay.cakto.com.br/tapobu3_1405818">Quero o AutoRells</a>
    <span class="aviso">Requer o plano pago do Claude (Pro ou Max), contratado à parte</span>
