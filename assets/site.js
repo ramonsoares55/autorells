@@ -7,7 +7,7 @@ $$('.reveal').forEach(el => io.observe(el));
 (() => {
   const msgs = $$('#msgs .m'), passos = $$('#passos li'), dig = $('#digita'), pt = $('#passoTxt'), v = $('#msgs video');
   const nomes = ['Instale a skill', 'Mande o assunto ou o vídeo', 'Receba o reel pronto'];
-  const TXT = 'Faz um vídeo de 30 s sobre a nova função do ChatGPT…';
+  const TXT = 'Faz um vídeo de 40 s sobre brinquedo com IA…';
   const espera = ms => new Promise(r => setTimeout(r, ms));
   let rodando = false;
   const passo = i => { passos.forEach((p, k) => p.classList.toggle('on', k === i)); pt.innerHTML = `<b>Passo ${i + 1} de 3</b> · ${nomes[i]}` };
@@ -73,11 +73,11 @@ $$('.reveal').forEach(el => io.observe(el));
 // ---------- vitrine ----------
 (() => {
   const A = [
-    { v: 'demo-3d', chip: 'CENAS 3D', h: 'Do assunto ao<br>reel em 3D.', p: 'Você escreve uma frase. A IA faz o roteiro com gancho, a narração, as cenas com o seu mascote, a legenda e os efeitos.', l: ['Roteiro com gancho e CTA', 'Mascote atuando em cada cena', 'Legenda palavra por palavra'] },
-    { v: 'demo-telas', chip: 'TELAS DE PRODUTO', h: 'Telas que parecem<br>app de verdade.', p: 'Quando o vídeo mostra um produto ou um processo, a IA monta janelas, checklists, cursor clicando e carimbos.', l: ['Janelas no estilo Mac', 'Checklists e contadores animados', 'Ideal para VSL e oferta'] },
-    { v: 'demo-mascote', chip: 'MASCOTE EXPLICANDO', h: 'Explica qualquer<br>assunto de IA.', p: 'Notícia, ferramenta nova ou tutorial: o mascote apresenta, os objetos aparecem na palavra certa e a música acompanha o clima.', l: ['Música que muda com o clima', 'Efeitos sonoros na hora certa', 'Volume no padrão das redes'] },
+    { v: 'novo-3d', chip: 'CENAS 3D', h: 'Do assunto ao<br>reel em 3D.', p: 'Você escreve uma frase. A IA faz o roteiro com gancho, a narração, as cenas em 3D, a legenda e os efeitos.', l: ['Roteiro com gancho e CTA', 'Uma cena vira a outra, sem corte seco', 'Legenda palavra por palavra'] },
+    { v: 'novo-telas', chip: 'TELAS DE PRODUTO', h: 'Telas que parecem<br>app de verdade.', p: 'Quando o vídeo mostra um produto ou um processo, a IA monta janelas, checklists, cursor clicando e carimbos.', l: ['Celular, chat e checkout animados', 'Contadores e passo a passo na tela', 'Ideal para VSL e oferta'] },
+    { v: 'novo-historia', chip: 'HISTÓRIAS', h: 'Conta qualquer<br>história em cena.', p: 'Notícia, curiosidade ou tutorial: os personagens atuam, os objetos aparecem na palavra certa e a música acompanha o clima.', l: ['Música que muda com o clima', 'Efeitos sonoros na hora certa', 'Volume no padrão das redes'] },
   ];
-  const vid = $('#vVid'), txt = $('#vTxt'), chip = $('#vChip'), tt = $('#vT'), bts = $$('#abas button');
+  const vid = $('#vVid'), txt = $('#vTxt'), chip = $('#vChip'), tt = $('#vT'), td = $('#vD'), bts = $$('#abas button');
   let i = 0;
   const ck = '<svg><use href="#ck"/></svg>';
   function mostra(k) {
@@ -86,6 +86,7 @@ $$('.reveal').forEach(el => io.observe(el));
     chip.textContent = A[k].chip; vid.poster = `assets/${A[k].v}.jpg`; vid.src = `assets/${A[k].v}.mp4`; vid.play().catch(() => {});
   }
   bts.forEach((b, n) => b.onclick = () => mostra(n));
+  vid.addEventListener('loadedmetadata', () => { td.textContent = '0:' + String(Math.floor(vid.duration)).padStart(2, '0') });
   vid.addEventListener('timeupdate', () => { const d = vid.duration || 9; tt.textContent = '0:' + String(Math.floor(vid.currentTime)).padStart(2, '0'); bts[i].querySelector('b').style.width = (vid.currentTime / d * 100) + '%' });
   vid.addEventListener('ended', () => mostra((i + 1) % A.length));
   mostra(0); vid.pause();
@@ -94,8 +95,8 @@ $$('.reveal').forEach(el => io.observe(el));
 
 // ---------- esteira de capas ----------
 (() => {
-  const C = [['001', 'EQUIPE DE AGENTES'], ['002', 'DESIGN'], ['003', 'MEMÓRIA'], ['004', 'ALERTA'], ['005', 'PESQUISA'], ['006', 'ANTHROPIC'], ['007', 'ESTA VSL']];
-  const html = C.map(([n, t]) => `<figure><img src="assets/capa-${n}.webp" alt="Capa de reel feito com o AutoRells: ${t.toLowerCase()}" width="432" height="768" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('');
+  const C = [['brinquedo', 'ALERTA'], ['casamento', 'HISTÓRIA'], ['corte', 'BASTIDOR'], ['camera', 'NOTÍCIA'], ['comissao', 'TENDÊNCIA'], ['atendentes', 'CASO REAL'], ['vsl', 'ESTA VSL']];
+  const html = C.map(([n, t]) => `<figure><img src="assets/novo-capa-${n}.webp" alt="Capa de reel feito com o AutoRells: ${t.toLowerCase()}" width="720" height="1280" loading="lazy"><figcaption>${t}</figcaption></figure>`).join('');
   $('#trilho').innerHTML = html + html;
 })();
 

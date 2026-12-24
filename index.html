@@ -7,12 +7,12 @@
 <meta name="description" content="Instale a skill AutoRells no Claude e receba reels prontos: roteiro, narração, cenas 3D, legenda e efeitos. Ou mande seu vídeo cru e receba editado.">
 <meta property="og:title" content="AutoRells — seus reels feitos pelo Claude">
 <meta property="og:description" content="Mande o assunto ou o vídeo cru. O Claude entrega o reel pronto pra postar.">
-<meta property="og:image" content="assets/capa-007.webp">
+<meta property="og:image" content="https://autorells.vercel.app/assets/vsl-capa.jpg">
 <meta name="theme-color" content="#070a14">
 <link rel="preconnect" href="https://vsl-player-git-main-ramon-357e.vercel.app" crossorigin><link rel="preconnect" href="https://vsl-player-git-main-ramon-357e.vercel.app"><link rel="preconnect" href="https://dny90aglh5g8fi07.public.blob.vercel-storage.com">
 <link rel="preload" href="https://vsl-player-git-main-ramon-357e.vercel.app/embed.js" as="script">
 <link rel="preload" href="https://vsl-player-git-main-ramon-357e.vercel.app/api/cfg?v=w2kanr59un" as="fetch" crossorigin>
-<link rel="preload" href="https://dny90aglh5g8fi07.public.blob.vercel-storage.com/v/w2kanr59un/rn99sz/capa.jpg" as="image" fetchpriority="high">
+<link rel="preload" href="/assets/vsl-capa.jpg" as="image" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -66,7 +66,7 @@ h1 strong,h2 strong{font-weight:700}
 .vsl-col{display:flex;flex-direction:column;align-items:center;gap:22px}
 .vsl-moldura{width:min(400px,100%);border-radius:26px;padding:8px;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03));box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);position:relative}
 .vsl-moldura::after{content:"";position:absolute;inset:-40px;z-index:-1;background:radial-gradient(closest-side,rgba(198,255,61,.16),transparent);filter:blur(10px)}
-.vsl-moldura>div{border-radius:20px;overflow:hidden;background:#000 url("https://dny90aglh5g8fi07.public.blob.vercel-storage.com/v/w2kanr59un/rn99sz/capa.jpg") center/cover no-repeat;aspect-ratio:9/16}
+.vsl-moldura>div{border-radius:20px;overflow:hidden;background:#000 url("/assets/vsl-capa.jpg") center/cover no-repeat;aspect-ratio:9/16}
 .vsl-col .cta{width:min(400px,100%)}
 .vsl-col small{color:var(--tx2);font-size:13px;display:flex;align-items:center;gap:8px}
 
@@ -222,6 +222,7 @@ h1 strong,h2 strong{font-weight:700}
 .esteira figure:hover{transform:translateY(-6px)}
 .esteira img{width:210px;height:auto;aspect-ratio:9/16;object-fit:cover}
 .esteira figcaption{position:absolute;top:10px;left:10px;font:700 10px "Inter Tight";letter-spacing:.12em;padding:5px 9px;border-radius:99px;background:rgba(11,16,32,.75);color:var(--lime);backdrop-filter:blur(6px)}
+.esteira figcaption{top:auto;bottom:10px}
 
 /* ---------- INCLUSO ---------- */
 .incluso{padding:100px 0;text-align:center}
@@ -366,7 +367,7 @@ details p{padding:0 4px 22px;color:var(--tx2-c);font-size:15.5px;max-width:600px
  <div class="wrap">
   <div>
    <span class="selo"><b></b>Skill para o Claude</span>
-   <h1>Instale essa <span class="sel"><i></i>skill</span> no <strong>Claude</strong><br>e receba seus <strong>reels</strong> prontos<br>com um único <strong>pedido</strong>.</h1>
+   <h1>Instale essa <span class="sel"><i></i>skill</span> no <strong>Claude</strong> <br>e receba seus <strong>reels</strong> prontos <br>com um único <strong>pedido</strong>.</h1>
    <p class="sub">Mande só o assunto e receba o reel inteiro, com roteiro, narração, cenas em 3D, legenda e efeitos. Ou mande o seu vídeo cru e receba editado. Tudo com a cara da sua marca.</p>
    <div class="hero-lista">
     <span><svg><use href="#ck"/></svg>Sem saber editar</span>
@@ -395,9 +396,9 @@ details p{padding:0 4px 22px;color:var(--tx2-c);font-size:15.5px;max-width:600px
     <div class="m eu" data-p="0"><div class="arq"><span class="ic">SKILL</span><div><b>autorells.skill</b><small>Skill do Claude</small></div></div></div>
     <div class="m ia" data-p="0">Recebi! Instalando o AutoRells e configurando a sua marca…<div class="prog"><i></i></div></div>
     <div class="m ia" data-p="0">Pronto. Cores, mascote e voz configurados. <span class="ok">Me diga o assunto ou mande um vídeo.</span></div>
-    <div class="m eu" data-p="1">Faz um vídeo de 30 s sobre a nova função do ChatGPT, com a palavra AGENTE no final</div>
+    <div class="m eu" data-p="1">Faz um vídeo de 40 s sobre brinquedo com IA, com a palavra BRINQUEDO no final</div>
     <div class="m ia" data-p="2">Feito! Roteiro, narração, cenas 3D, legenda e efeitos. <span class="ok">Pronto pra postar.</span>
-     <div class="vid"><video src="assets/demo-3d.mp4" poster="assets/demo-3d.jpg" muted loop playsinline preload="none"></video><span>0:34 · pronto</span></div></div>
+     <div class="vid"><video src="assets/novo-3d.mp4" poster="assets/novo-3d.jpg" muted loop playsinline preload="none"></video><span>0:38 · pronto</span></div></div>
    </div>
    <div class="app-pe"><div class="passo" id="passoTxt"><b>Passo 1 de 3</b> · Instale a skill</div><div class="caixa"><span id="digita">Responder ao Claude…</span><i>↑</i></div></div>
   </div>
@@ -422,7 +423,7 @@ details p{padding:0 4px 22px;color:var(--tx2-c);font-size:15.5px;max-width:600px
   <div class="painel reveal" id="painel">
    <div class="painel-topo"><span class="lgo"><svg width="18" height="18"><use href="#logo"/></svg></span><b>AUTORELLS · MODO EDIÇÃO</b><span class="pill"><svg width="14" height="14"><use href="#claude"/></svg>Claude</span></div>
    <div class="painel-corpo">
-    <div class="prev"><video src="assets/demo-mascote.mp4" poster="assets/demo-mascote.jpg" muted loop playsinline preload="none"></video></div>
+    <div class="prev"><video src="assets/novo-edicao.mp4" poster="assets/novo-edicao.jpg" muted loop playsinline preload="none"></video></div>
     <div>
      <div class="ped"><span class="tag">VOCÊ</span>“Corta as pausas e coloca legenda amarela.”</div>
      <div class="etapas">
@@ -454,15 +455,15 @@ details p{padding:0 4px 22px;color:var(--tx2-c);font-size:15.5px;max-width:600px
  <div class="letreiro" aria-hidden="true">AutoRells ✦ AutoRells ✦ AutoRells ✦ AutoRells ✦ AutoRells ✦ AutoRells ✦ </div>
  <div class="wrap">
   <h2 class="reveal">Um assunto vira<br>um <span class="sel"><i></i>reel</span> completo.</h2>
-  <p class="sub reveal">Cenas em 3D com mascote, telas de produto realistas ou explicação animada. Tudo feito pela IA a partir de uma frase.</p>
+  <p class="sub reveal">Cenas em 3D com personagens, telas de produto realistas ou histórias animadas. Tudo feito pela IA a partir de uma frase.</p>
   <div class="abas reveal" id="abas" role="tablist">
    <button class="on" data-a="0" role="tab">Cenas 3D<i><b></b></i></button>
    <button data-a="1" role="tab">Telas de produto<i><b></b></i></button>
-   <button data-a="2" role="tab">Mascote explicando<i><b></b></i></button>
+   <button data-a="2" role="tab">Histórias<i><b></b></i></button>
   </div>
   <div class="palco reveal">
-   <div class="tela"><span class="chip">✦ <span id="vChip">CENAS 3D</span></span><span class="tempo"><span id="vT">0:00</span> / 0:09</span>
-    <video id="vVid" src="assets/demo-3d.mp4" poster="assets/demo-3d.jpg" muted playsinline preload="metadata"></video></div>
+   <div class="tela"><span class="chip">✦ <span id="vChip">CENAS 3D</span></span><span class="tempo"><span id="vT">0:00</span> / <span id="vD">0:07</span></span>
+    <video id="vVid" src="assets/novo-3d.mp4" poster="assets/novo-3d.jpg" muted playsinline preload="metadata"></video></div>
    <div class="troca" id="vTxt"></div>
   </div>
   <div class="tipos reveal">
@@ -546,12 +547,12 @@ details p{padding:0 4px 22px;color:var(--tx2-c);font-size:15.5px;max-width:600px
 <!-- CRIADOR -->
 <section class="criador clara">
  <div class="wrap">
-  <div class="foto reveal"><img src="assets/mascote.webp" alt="Mascote do perfil ramonx.ia" width="640" height="704" loading="lazy"></div>
+  <div class="foto reveal"><img src="assets/novo-personagem.webp" alt="Urso de brinquedo em 3D de um reel do perfil ramonx.ia" width="720" height="792" loading="lazy"></div>
   <div class="reveal">
    <span class="rot">Quem criou o AutoRells</span>
    <h2>Ramon.</h2>
    <div class="redes"><a href="https://instagram.com/ramonx.ia" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>@ramonx.ia</div>
-   <p class="p">Eu crio reels sobre ferramentas de IA sem aparecer: quem aparece é esse mascote. O AutoRells é exatamente a skill que eu uso pra produzir esses vídeos, do roteiro ao MP4.</p>
+   <p class="p">Eu crio reels sobre ferramentas de IA sem aparecer: quem aparece são cenas e personagens como este, criados pela IA. O AutoRells é exatamente a skill que eu uso pra produzir esses vídeos, do roteiro ao MP4.</p>
    <p class="p">Eu transformei esse processo num arquivo que você instala no seu Claude, com a identidade da SUA marca, pra produzir todo dia sem precisar editar.</p>
   </div>
  </div>
@@ -599,7 +600,7 @@ details p{padding:0 4px 22px;color:var(--tx2-c);font-size:15.5px;max-width:600px
   <div class="reveal">
    <details><summary>Preciso saber editar ou programar?</summary><p>Não. Você conversa com o Claude em português. Ele roda os comandos, monta as cenas e confere os quadros sozinho. Você só aprova o roteiro e pede ajustes, se quiser.</p></details>
    <details><summary>O que eu preciso ter?</summary><p>Um computador (Mac, Windows ou Linux) e o plano pago do Claude (Pro ou Max) para usar o Claude Code. Na instalação, o próprio Claude instala o que falta.</p></details>
-   <details><summary>Preciso aparecer ou gravar minha voz?</summary><p>Não. No modo criação, o vídeo é feito com mascote e cenas 3D, sem você aparecer. A narração pode usar uma voz pronta, a sua voz clonada ou um áudio que você gravar ou gerar em outra ferramenta.</p></details>
+   <details><summary>Preciso aparecer ou gravar minha voz?</summary><p>Não. No modo criação, o vídeo é feito com personagens e cenas 3D, sem você aparecer. A narração pode usar uma voz pronta, a sua voz clonada ou um áudio que você gravar ou gerar em outra ferramenta.</p></details>
    <details><summary>E se eu já gravo meus vídeos?</summary><p>Use o modo edição: mande o vídeo cru e peça o que quer. Ele corta pausas e erros, enquadra em 9:16, legenda palavra por palavra, dá zoom nos momentos fortes e coloca efeitos.</p></details>
    <details><summary>Quanto tempo leva pra configurar?</summary><p>A instalação e a configuração da marca levam poucos minutos de conversa. Depois disso, cada vídeo começa com uma frase sua.</p></details>
    <details><summary>Os vídeos ficam com a cara de outra pessoa?</summary><p>Não. A skill não traz identidade de ninguém: você escolhe as suas cores, o seu mascote, o nome do perfil e a voz. Os vídeos saem com a sua marca.</p></details>
@@ -624,6 +625,6 @@ details p{padding:0 4px 22px;color:var(--tx2-c);font-size:15.5px;max-width:600px
  </div>
 </section>
 
-<script src="/assets/site.js"></script>
+<script src="/assets/site.js?v=2"></script>
 </body>
 </html>
